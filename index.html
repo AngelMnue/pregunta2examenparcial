@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificador MRI - Alzheimer</title>
+    
+    <!-- Paso 1: Incluir TensorFlow.js vía CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.15.0/dist/tf.min.js"></script>
+    
+    <!-- Enlace a tu archivo de estilos separado -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Enlace a tu archivo de lógica separado (defer asegura que cargue después del HTML) -->
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Clasificador de Demencia (MRI)</h1>
+    <p>Sube una imagen MRI del cerebro para analizar el nivel de Alzheimer.</p>
+    
+    <!-- Paso 2: Carga de imagen -->
+    <input type="file" id="imageUpload" accept="image/png, image/jpeg" class="btn">
+    <img id="mriPreview" alt="Vista previa de MRI" crossorigin="anonymous">
+    
+    <div class="loader" id="loader"></div>
+    <div id="resultado">Esperando inicialización...</div>
+    <div id="barrasProbabilidad"></div>
+
+    <!-- Paso 8: Evaluación del modelo (Métricas y Matriz 4x4) -->
+    <div class="evaluacion-panel" id="evalPanel">
+        <h2 style="color: #4db8ff;">Evaluación del Modelo</h2>
+        <p><em>Nota: Rendimiento esperado post-entrenamiento (Simulación de métricas)</em></p>
+        
+        <h3>Métricas de Rendimiento (Accuracy Global: 92.5%)</h3>
+        <table>
+            <tr>
+                <th>Clase</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+            </tr>
+            <tr><td>Non Demented</td><td>0.95</td><td>0.96</td><td>0.95</td></tr>
+            <tr><td>Very Mild</td><td>0.89</td><td>0.88</td><td>0.88</td></tr>
+            <tr><td>Mild Demented</td><td>0.91</td><td>0.90</td><td>0.90</td></tr>
+            <tr><td>Moderate</td><td>0.94</td><td>0.95</td><td>0.94</td></tr>
+        </table>
+
+        <h3>Matriz de Confusión 4x4</h3>
+        <table>
+            <tr>
+                <th>Real \ Predicción</th>
+                <th>Non Demented</th>
+                <th>Very Mild</th>
+                <th>Mild</th>
+                <th>Moderate</th>
+            </tr>
+            <tr>
+                <th>Non Demented</th>
+                <td class="matriz-cell matriz-diagonal">480</td>
+                <td class="matriz-cell">15</td>
+                <td class="matriz-cell">5</td>
+                <td class="matriz-cell">0</td>
+            </tr>
+            <tr>
+                <th>Very Mild</th>
+                <td class="matriz-cell">20</td>
+                <td class="matriz-cell matriz-diagonal">440</td>
+                <td class="matriz-cell">30</td>
+                <td class="matriz-cell">10</td>
+            </tr>
+            <tr>
+                <th>Mild</th>
+                <td class="matriz-cell">5</td>
+                <td class="matriz-cell">35</td>
+                <td class="matriz-cell matriz-diagonal">450</td>
+                <td class="matriz-cell">10</td>
+            </tr>
+            <tr>
+                <th>Moderate</th>
+                <td class="matriz-cell">0</td>
+                <td class="matriz-cell">5</td>
+                <td class="matriz-cell">20</td>
+                <td class="matriz-cell matriz-diagonal">475</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

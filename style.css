@@ -1,0 +1,112 @@
+/* Estilos generales clásicos */
+body { 
+    font-family: Arial, sans-serif; 
+    background-color: #f4f4f4; 
+    color: #333; 
+    padding: 20px; 
+    text-align: center; 
+}
+
+.container { 
+    max-width: 700px; 
+    margin: 0 auto; 
+    background-color: #fff; 
+    padding: 20px; 
+    border: 1px solid #ccc; /* Borde simple en lugar de sombras */
+}
+
+h1 { 
+    color: #0056b3; /* Azul estándar */
+}
+
+#mriPreview { 
+    max-width: 200px; 
+    max-height: 200px; 
+    margin: 20px auto; 
+    display: none; 
+    border: 1px solid #000; 
+}
+
+/* Botón tradicional */
+.btn { 
+    background-color: #0056b3; 
+    color: white; 
+    padding: 10px 15px; 
+    border: 1px solid #004494; 
+    cursor: pointer; 
+    margin-top: 10px; 
+}
+
+.btn:hover { 
+    background-color: #004494; 
+}
+
+/* Loader simplificado: sin animaciones */
+.loader { 
+    display: none; 
+    margin: 10px auto; 
+    color: #d9534f; 
+    font-weight: bold;
+}
+
+/* Estilos para Paso 7: Barras de probabilidad */
+#resultado { 
+    margin-top: 20px; 
+    font-size: 1.1em; 
+    font-weight: bold; 
+}
+
+.bar-container { 
+    background-color: #eee; 
+    border: 1px solid #999; 
+    margin-bottom: 15px; 
+    height: 20px; 
+    width: 100%; 
+    text-align: left;
+}
+
+/* Color plano, sin transiciones suaves */
+.bar-fill { 
+    background-color: #4CAF50; 
+    height: 100%; 
+}
+
+.bar-label { 
+    text-align: left; 
+    font-size: 0.9em; 
+    margin-bottom: 5px; 
+}
+
+/* Estilos para Paso 8: Evaluación del Modelo */
+.evaluacion-panel { 
+    margin-top: 30px; 
+    padding-top: 15px; 
+    border-top: 1px dashed #666; 
+    display: none; 
+}
+
+/* Tablas con bordes sólidos y colores neutros */
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 15px; 
+}
+
+th, td { 
+    border: 1px solid #000; 
+    padding: 5px; 
+    text-align: center; 
+}
+
+th { 
+    background-color: #ddd; 
+}
+
+.matriz-cell { 
+    background-color: #fff; 
+}
+
+.matriz-diagonal { 
+    background-color: #c8e6c9; /* Verde muy claro para resaltar los aciertos */
+    font-weight: bold; 
+}
